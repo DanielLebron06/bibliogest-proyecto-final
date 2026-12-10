@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados Selenium · BiblioGest</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 2rem clamp(1rem, 4vw, 3rem); background: #f3f6fb;
+      color: #17263c; font: 16px/1.55 system-ui, sans-serif }
+  main { max-width: 1120px; margin: auto }
+  h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.4rem) }
+  .resumen { display: flex; flex-wrap: wrap; gap: .7rem; padding: 0; list-style: none }
+  .resumen li { background: white; border: 1px solid #c5d4e7; border-radius: .5rem;
+      padding: .6rem 1rem }
+  .panel { overflow: auto; background: white; border: 1px solid #c5d4e7; border-radius: .55rem }
+  table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left }
+  th, td { padding: .75rem; border-bottom: 1px solid #d7e0ed; vertical-align: top }
+  thead { background: #e9eff8 }
+  tr:last-child > * { border-bottom: 0 }
+  .exito { color: #1c5339; font-weight: 650 }
+  .fallo { color: #9e2428; font-weight: 650 }
+  a { color: #174da5 }
+  pre { max-width: 32rem; white-space: pre-wrap; overflow-wrap: anywhere }
+</style>
+</head>
+<body>
+<main>
+  <h1>Resultados de Selenium</h1>
+  <p>BiblioGest · Release 1.0 · 2026-12-10 10:14:08 -0400 · chrome 158.0.8127.90</p>
+  <ul class="resumen" aria-label="Resumen de la ejecución">
+    <li><strong>30</strong> escenarios</li>
+    <li class="exito"><strong>30</strong> aprobados</li>
+    <li class="fallo"><strong>0</strong> fallidos</li>
+    <li><strong>46</strong> capturas</li>
+  </ul>
+  <div class="panel" role="region" aria-label="Detalle por escenario" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Caso</th><th scope="col">Tipo</th><th scope="col">Verificación</th>
+        <th scope="col">Resultado</th><th scope="col">Duración</th><th scope="col">Evidencia</th></tr></thead>
+      <tbody>
+      <tr>
+        <th scope="row">HU01-01</th>
+        <td>Camino feliz</td>
+        <td>Credenciales correctas abren el catálogo y la sesión persiste al recargar.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.33 s</td>
+        <td><a href="capturas/HU01-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU01-02</th>
+        <td>Negativa</td>
+        <td>Clave errónea se rechaza y el catálogo no es accesible sin sesión.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.86 s</td>
+        <td><a href="capturas/HU01-02-rechazo.png">Captura 1</a> · <a href="capturas/HU01-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU01-03</th>
+        <td>Límites</td>
+        <td>Una clave de 7 caracteres se rechaza y la clave válida de 8 ingresa.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.78 s</td>
+        <td><a href="capturas/HU01-03-7-caracteres.png">Captura 1</a> · <a href="capturas/HU01-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU02-01</th>
+        <td>Camino feliz</td>
+        <td>Cerrar sesión vuelve al login con un aviso de confirmación.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.91 s</td>
+        <td><a href="capturas/HU02-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU02-02</th>
+        <td>Negativa</td>
+        <td>Tras cerrar sesión, las rutas protegidas redirigen al login.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.88 s</td>
+        <td><a href="capturas/HU02-02-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU03-01</th>
+        <td>Camino feliz</td>
+        <td>Guardar título, autor y 3 ejemplares y verlos disponibles.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.09 s</td>
+        <td><a href="capturas/HU03-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU03-02</th>
+        <td>Negativa</td>
+        <td>Título vacío se rechaza y el catálogo sigue vacío.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.20 s</td>
+        <td><a href="capturas/HU03-02-titulo-vacio.png">Captura 1</a> · <a href="capturas/HU03-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU03-03</th>
+        <td>Límites</td>
+        <td>Rechaza título de 81 y 21 ejemplares; acepta título de 80 con 20 ejemplares.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.74 s</td>
+        <td><a href="capturas/HU03-03-21-ejemplares.png">Captura 1</a> · <a href="capturas/HU03-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU04-01</th>
+        <td>Camino feliz</td>
+        <td>Búsqueda parcial por autor ignora mayúsculas y filtra filas.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.58 s</td>
+        <td><a href="capturas/HU04-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU04-02</th>
+        <td>Negativa</td>
+        <td>Muestra el estado sin coincidencias y permite volver al listado.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.23 s</td>
+        <td><a href="capturas/HU04-02-sin-resultados.png">Captura 1</a> · <a href="capturas/HU04-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU04-03</th>
+        <td>Límites</td>
+        <td>Rechaza 81 caracteres y encuentra el título exacto de 80.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.15 s</td>
+        <td><a href="capturas/HU04-03-81-caracteres.png">Captura 1</a> · <a href="capturas/HU04-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU05-01</th>
+        <td>Camino feliz</td>
+        <td>Cambiar título y ejemplares conservando el ID y el autor.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.07 s</td>
+        <td><a href="capturas/HU05-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU05-02</th>
+        <td>Negativa</td>
+        <td>Autor de solo espacios se rechaza y el libro no cambia.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.17 s</td>
+        <td><a href="capturas/HU05-02-autor-vacio.png">Captura 1</a> · <a href="capturas/HU05-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU05-03</th>
+        <td>Límites</td>
+        <td>No permite dejar menos ejemplares que los prestados; acepta igual cantidad.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.28 s</td>
+        <td><a href="capturas/HU05-03-menos-ejemplares.png">Captura 1</a> · <a href="capturas/HU05-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU06-01</th>
+        <td>Camino feliz</td>
+        <td>Confirmar la eliminación de un libro y conservar el otro.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.48 s</td>
+        <td><a href="capturas/HU06-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU06-02</th>
+        <td>Negativa</td>
+        <td>Cancelar en la confirmación mantiene el registro.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.99 s</td>
+        <td><a href="capturas/HU06-02-confirmacion.png">Captura 1</a> · <a href="capturas/HU06-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU06-03</th>
+        <td>Límites</td>
+        <td>Un libro con préstamo activo no se puede eliminar.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.03 s</td>
+        <td><a href="capturas/HU06-03-bloqueado.png">Captura 1</a> · <a href="capturas/HU06-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU07-01</th>
+        <td>Camino feliz</td>
+        <td>Registrar un socio con nombre y correo válidos.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.04 s</td>
+        <td><a href="capturas/HU07-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU07-02</th>
+        <td>Negativa</td>
+        <td>Un correo sin dominio se rechaza y conserva lo escrito.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.55 s</td>
+        <td><a href="capturas/HU07-02-correo-invalido.png">Captura 1</a> · <a href="capturas/HU07-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU07-03</th>
+        <td>Límites</td>
+        <td>El correo es único sin distinguir mayúsculas.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.00 s</td>
+        <td><a href="capturas/HU07-03-duplicado.png">Captura 1</a> · <a href="capturas/HU07-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU08-01</th>
+        <td>Camino feliz</td>
+        <td>La lista muestra los socios por nombre con sus préstamos activos.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.81 s</td>
+        <td><a href="capturas/HU08-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU08-02</th>
+        <td>Negativa</td>
+        <td>Sin socios registrados se muestra el estado vacío.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.32 s</td>
+        <td><a href="capturas/HU08-02-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU09-01</th>
+        <td>Camino feliz</td>
+        <td>Prestar un libro reduce sus disponibles y fija la fecha límite a 14 días.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.54 s</td>
+        <td><a href="capturas/HU09-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU09-02</th>
+        <td>Negativa</td>
+        <td>Un libro sin ejemplares disponibles no se puede prestar.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.09 s</td>
+        <td><a href="capturas/HU09-02-agotado.png">Captura 1</a> · <a href="capturas/HU09-02-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU09-03</th>
+        <td>Límites</td>
+        <td>El tercer préstamo se acepta y el cuarto se rechaza para el mismo socio.</td>
+        <td class="exito">Aprobado</td>
+        <td>1.28 s</td>
+        <td><a href="capturas/HU09-03-cuarto-prestamo.png">Captura 1</a> · <a href="capturas/HU09-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU10-01</th>
+        <td>Camino feliz</td>
+        <td>Devolver un préstamo lo quita de activos y libera el ejemplar.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.63 s</td>
+        <td><a href="capturas/HU10-01-confirmacion.png">Captura 1</a> · <a href="capturas/HU10-01-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU10-02</th>
+        <td>Negativa</td>
+        <td>Cancelar la devolución mantiene el préstamo activo.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.46 s</td>
+        <td><a href="capturas/HU10-02-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU10-03</th>
+        <td>Límites</td>
+        <td>Un préstamo ya devuelto no se puede devolver otra vez.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.92 s</td>
+        <td><a href="capturas/HU10-03-repetida.png">Captura 1</a> · <a href="capturas/HU10-03-resultado.png">Captura 2</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU11-01</th>
+        <td>Camino feliz</td>
+        <td>El filtro Vencidos muestra solo préstamos con fecha límite pasada.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.95 s</td>
+        <td><a href="capturas/HU11-01-resultado.png">Captura 1</a></td>
+      </tr>
+      <tr>
+        <th scope="row">HU11-02</th>
+        <td>Límites</td>
+        <td>Un préstamo que vence hoy aún no aparece como vencido.</td>
+        <td class="exito">Aprobado</td>
+        <td>0.34 s</td>
+        <td><a href="capturas/HU11-02-resultado.png">Captura 1</a></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

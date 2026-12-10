@@ -1,0 +1,154 @@
+﻿Issue Id,Issue Type,Summary,Description,Story Points,Parent,Labels,Priority,Sprint,Status
+1,Epic,EP1 · Acceso y seguridad,"Autenticación del bibliotecario y protección de las rutas del sistema.
+
+Alcance: Release 1.",,,Release-1,Medium,,Done
+2,Epic,EP2 · Gestión del catálogo,"Alta, consulta, búsqueda, edición y baja de libros con control de ejemplares.
+
+Alcance: Release 1.",,,Release-1,Medium,,Done
+3,Epic,EP3 · Gestión de socios,"Registro y consulta de las personas que pueden recibir préstamos.
+
+Alcance: Release 1.",,,Release-1,Medium,,Done
+4,Epic,EP4 · Préstamos y devoluciones,"Ciclo de vida del préstamo: registro, devolución y seguimiento de vencidos.
+
+Alcance: Release 1.",,,Release-1,Medium,,Done
+5,Epic,EP5 · Reportes y notificaciones,"Exportaciones y avisos automáticos (planificado para el Release 2).
+
+Alcance: Release 2.",,,Release-2,Medium,,To Do
+100,Story,HU01 · Iniciar sesión,"*Como* bibliotecario, *quiero* iniciar sesión con mi usuario y contraseña, *para* que solo el personal autorizado gestione la biblioteca.
+
+h3. Criterios de aceptación
+# Con credenciales válidas se abre el catálogo y la sesión se mantiene al recargar la página.
+# Con credenciales incorrectas se muestra «Usuario o contraseña incorrectos.» y no se concede acceso.
+# Una contraseña de menos de 8 caracteres se rechaza con un mensaje que indica el mínimo.
+# Sin sesión activa, cualquier ruta protegida redirige a la pantalla de inicio de sesión.
+
+*Planificación:* Sprint 1",3,1,Sprint-1,High,1,Done
+101,Story,HU02 · Cerrar sesión,"*Como* bibliotecario, *quiero* cerrar mi sesión desde cualquier pantalla, *para* evitar que otra persona use mi cuenta en un equipo compartido.
+
+h3. Criterios de aceptación
+# El botón «Cerrar sesión» está visible en todas las pantallas cuando hay sesión.
+# Al cerrar sesión se muestra el aviso «Sesión cerrada.» y la pantalla de inicio de sesión.
+# Después de cerrar sesión, las rutas de socios, préstamos y registro redirigen al login.
+
+*Planificación:* Sprint 1",1,1,Sprint-1,Medium,1,Done
+102,Story,HU03 · Registrar libro,"*Como* bibliotecario, *quiero* registrar libros con título, autor y número de ejemplares, *para* mantener actualizado el catálogo de la biblioteca.
+
+h3. Criterios de aceptación
+# El título y el autor son obligatorios y admiten entre 1 y 80 caracteres sin contar espacios extremos.
+# Los ejemplares deben ser un número entero entre 1 y 20.
+# Al guardar se muestra «Libro registrado.» y el libro aparece con disponibles igual a ejemplares.
+# Si un dato es inválido se muestra el error correspondiente y no se guarda ningún registro.
+
+*Planificación:* Sprint 1",3,2,Sprint-1,High,1,Done
+103,Story,HU04 · Consultar y buscar libros,"*Como* bibliotecario, *quiero* buscar libros por título o autor, *para* responder rápido si un libro existe y si tiene ejemplares disponibles.
+
+h3. Criterios de aceptación
+# La búsqueda es parcial y no distingue mayúsculas de minúsculas.
+# El listado muestra ID, título, autor, ejemplares y disponibles de cada libro.
+# Si no hay coincidencias se muestra «No se encontraron coincidencias.» y la opción «Ver todos».
+# El término de búsqueda debe tener entre 1 y 80 caracteres.
+
+*Planificación:* Sprint 1",3,2,Sprint-1,High,1,Done
+104,Story,HU05 · Editar libro,"*Como* bibliotecario, *quiero* corregir el título, el autor o los ejemplares de un libro, *para* mantener el catálogo exacto.
+
+h3. Criterios de aceptación
+# El formulario se abre con los datos actuales del libro.
+# Se aplican las mismas validaciones que en el registro (HU03).
+# No se permite fijar menos ejemplares que los que están prestados en ese momento.
+# Al guardar se muestra «Libro actualizado.» y el libro conserva su ID.
+
+*Planificación:* Sprint 2",3,2,Sprint-2,Medium,2,Done
+105,Story,HU06 · Eliminar libro,"*Como* bibliotecario, *quiero* eliminar libros dados de baja, *para* que el catálogo refleje solo el material existente.
+
+h3. Criterios de aceptación
+# Antes de eliminar se solicita confirmación mostrando el título y el autor.
+# Cancelar la confirmación no modifica el catálogo.
+# Al confirmar se muestra «Libro «título» eliminado.» y el libro deja de listarse.
+# Un libro con préstamos activos no se elimina y se informa el motivo.
+
+*Planificación:* Sprint 2",2,2,Sprint-2,Medium,2,Done
+106,Story,HU07 · Registrar socio,"*Como* bibliotecario, *quiero* registrar socios con su nombre y correo electrónico, *para* poder prestarles libros e identificarlos.
+
+h3. Criterios de aceptación
+# El nombre es obligatorio y admite entre 1 y 80 caracteres.
+# El correo debe tener un formato válido (nombre@dominio.ext) y un máximo de 120 caracteres.
+# El correo es único sin distinguir mayúsculas; un duplicado se rechaza con mensaje.
+# Al guardar se muestra «Socio registrado.»; si hay error se conservan los datos escritos.
+
+*Planificación:* Sprint 2",3,3,Sprint-2,High,2,Done
+107,Story,HU08 · Consultar socios,"*Como* bibliotecario, *quiero* ver la lista de socios con sus préstamos activos, *para* conocer su situación antes de prestarles un libro.
+
+h3. Criterios de aceptación
+# La lista se ordena alfabéticamente por nombre.
+# Cada fila muestra ID, nombre, correo y cantidad de préstamos activos.
+# Si no hay socios se muestra «No hay socios registrados.».
+
+*Planificación:* Sprint 2",2,3,Sprint-2,Medium,2,Done
+108,Story,HU09 · Registrar préstamo,"*Como* bibliotecario, *quiero* registrar el préstamo de un libro a un socio, *para* controlar quién tiene cada ejemplar y hasta cuándo.
+
+h3. Criterios de aceptación
+# Se elige un libro y un socio registrados; la fecha límite es la fecha actual más 14 días.
+# Al registrar el préstamo, los disponibles del libro se reducen en uno.
+# Si el libro no tiene ejemplares disponibles se rechaza con «No hay ejemplares disponibles de este libro.».
+# Un socio no puede tener más de 3 préstamos activos.
+# El catálogo ofrece el acceso «Prestar» solo en libros con ejemplares disponibles.
+
+*Planificación:* Sprint 3",5,4,Sprint-3,High,3,Done
+109,Story,HU10 · Registrar devolución,"*Como* bibliotecario, *quiero* registrar la devolución de un préstamo, *para* liberar el ejemplar para otros socios.
+
+h3. Criterios de aceptación
+# Se solicita confirmación mostrando libro, socio y fecha límite.
+# Al confirmar, el préstamo sale de la lista de activos y los disponibles del libro aumentan en uno.
+# Cancelar la confirmación mantiene el préstamo activo.
+# Un préstamo ya devuelto no puede devolverse otra vez.
+
+*Planificación:* Sprint 3",3,4,Sprint-3,High,3,Done
+110,Story,HU11 · Consultar préstamos activos y vencidos,"*Como* bibliotecario, *quiero* ver los préstamos activos y filtrar los vencidos, *para* dar seguimiento a los socios con atrasos.
+
+h3. Criterios de aceptación
+# La lista de activos se ordena por fecha límite.
+# El filtro «Vencidos» muestra solo préstamos sin devolver cuya fecha límite ya pasó.
+# Los préstamos vencidos se resaltan con la etiqueta «Vencido».
+# Un préstamo cuya fecha límite es hoy todavía no se considera vencido.
+
+*Planificación:* Sprint 3",3,4,Sprint-3,Medium,3,Done
+111,Story,HU12 · Exportar catálogo a CSV,"*Como* bibliotecario, *quiero* descargar el catálogo y los préstamos en un archivo CSV, *para* elaborar informes para la dirección.
+
+h3. Criterios de aceptación
+# El archivo incluye todas las columnas visibles del catálogo.
+# El archivo usa codificación UTF-8 y abre correctamente en Excel.
+# El nombre del archivo incluye la fecha de generación.
+
+*Planificación:* Release 2",3,5,Release-2,Low,,To Do
+112,Story,HU13 · Notificar préstamos vencidos,"*Como* bibliotecario, *quiero* que el sistema envíe un correo a los socios con préstamos vencidos, *para* reducir los atrasos sin llamadas manuales.
+
+h3. Criterios de aceptación
+# El aviso se envía una vez al día a cada socio con préstamos vencidos.
+# El correo indica el libro, la fecha límite y los días de atraso.
+# Queda registro de cada aviso enviado.
+
+*Planificación:* Release 2",8,5,Release-2,Low,,To Do
+201,Subtask,T01 · Crear formulario de login y plantilla base,Esfuerzo estimado: 2 h.,,100,HU01,Medium,,Done
+202,Subtask,T02 · Validar credenciales y gestionar la sesión con token CSRF,Esfuerzo estimado: 3 h.,,100,HU01,Medium,,Done
+203,Subtask,T03 · Redirigir rutas protegidas sin sesión,Esfuerzo estimado: 1 h.,,100,HU01,Medium,,Done
+204,Subtask,T04 · Agregar botón y ruta POST /salir con aviso,Esfuerzo estimado: 1 h.,,101,HU02,Medium,,Done
+205,Subtask,T05 · Diseñar tablas SQLite y capa datos.py,Esfuerzo estimado: 3 h.,,102,HU03,Medium,,Done
+206,Subtask,T06 · Implementar formulario y validaciones de libro,Esfuerzo estimado: 3 h.,,102,HU03,Medium,,Done
+207,Subtask,T07 · Implementar búsqueda parcial sin mayúsculas,Esfuerzo estimado: 2 h.,,103,HU04,Medium,,Done
+208,Subtask,T08 · Mostrar columnas de ejemplares y disponibles,Esfuerzo estimado: 1 h.,,103,HU04,Medium,,Done
+209,Subtask,T09 · Reutilizar formulario para edición precargada,Esfuerzo estimado: 2 h.,,104,HU05,Medium,,Done
+210,Subtask,T10 · Validar ejemplares frente a préstamos activos,Esfuerzo estimado: 1 h.,,104,HU05,Medium,,Done
+211,Subtask,T11 · Pantalla de confirmación y bloqueo por préstamos,Esfuerzo estimado: 2 h.,,105,HU06,Medium,,Done
+212,Subtask,"T12 · Tabla socios, validación de correo y unicidad",Esfuerzo estimado: 3 h.,,106,HU07,Medium,,Done
+213,Subtask,T13 · Listado de socios con conteo de préstamos,Esfuerzo estimado: 2 h.,,107,HU08,Medium,,Done
+214,Subtask,T14 · Tabla préstamos y reglas de disponibilidad y límite,Esfuerzo estimado: 4 h.,,108,HU09,Medium,,Done
+215,Subtask,T15 · Formulario de préstamo con listas desplegables,Esfuerzo estimado: 2 h.,,108,HU09,Medium,,Done
+216,Subtask,T16 · Confirmación y registro de devolución,Esfuerzo estimado: 2 h.,,109,HU10,Medium,,Done
+217,Subtask,"T17 · Listado de activos, filtro de vencidos y resaltado",Esfuerzo estimado: 3 h.,,110,HU11,Medium,,Done
+218,Task,T18 · Configurar repositorio GitHub y flujo de ramas,Esfuerzo estimado: 1 h.,,,Transversal,Medium,,To Do
+219,Task,T19 · Escribir pruebas unitarias de reglas de negocio,Esfuerzo estimado: 4 h.,,,Transversal,Medium,,Done
+220,Task,T20 · Automatizar escenarios E2E con Selenium y reporte HTML,Esfuerzo estimado: 6 h.,,,Transversal,Medium,,Done
+221,Task,T21 · Configurar integración continua en GitHub Actions,Esfuerzo estimado: 2 h.,,,Transversal,Medium,,To Do
+222,Task,T22 · Cargar historias y tareas en Jira,Esfuerzo estimado: 1 h.,,,Transversal,Medium,,Done
+223,Task,T23 · Grabar video de demostración del Release 1,Esfuerzo estimado: 2 h.,,,Transversal,Medium,,To Do
+224,Task,T24 · Redactar documentación del proyecto,Esfuerzo estimado: 6 h.,,,Transversal,Medium,,Done
