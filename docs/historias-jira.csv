@@ -145,10 +145,10 @@ h3. Criterios de aceptación
 215,Subtask,T15 · Formulario de préstamo con listas desplegables,Esfuerzo estimado: 2 h.,,108,HU09,Medium,,Done
 216,Subtask,T16 · Confirmación y registro de devolución,Esfuerzo estimado: 2 h.,,109,HU10,Medium,,Done
 217,Subtask,"T17 · Listado de activos, filtro de vencidos y resaltado",Esfuerzo estimado: 3 h.,,110,HU11,Medium,,Done
-218,Task,T18 · Configurar repositorio GitHub y flujo de ramas,Esfuerzo estimado: 1 h.,,,Transversal,Medium,,To Do
+218,Task,T18 · Configurar repositorio GitHub,Esfuerzo estimado: 1 h.,,,Transversal,Medium,,Done
 219,Task,T19 · Escribir pruebas unitarias de reglas de negocio,Esfuerzo estimado: 4 h.,,,Transversal,Medium,,Done
 220,Task,T20 · Automatizar escenarios E2E con Selenium y reporte HTML,Esfuerzo estimado: 6 h.,,,Transversal,Medium,,Done
-221,Task,T21 · Configurar integración continua en GitHub Actions,Esfuerzo estimado: 2 h.,,,Transversal,Medium,,To Do
+221,Task,T21 · Configurar integración continua en GitHub Actions,Esfuerzo estimado: 2 h.,,,Transversal,Medium,,Done
 222,Task,T22 · Cargar historias y tareas en Jira,Esfuerzo estimado: 1 h.,,,Transversal,Medium,,Done
-223,Task,T23 · Grabar video de demostración del Release 1,Esfuerzo estimado: 2 h.,,,Transversal,Medium,,To Do
+223,Task,T23 · Grabar video de demostración del Release 1,Esfuerzo estimado: 2 h.,,,Transversal,Medium,,Done
 224,Task,T24 · Redactar documentación del proyecto,Esfuerzo estimado: 6 h.,,,Transversal,Medium,,Done
