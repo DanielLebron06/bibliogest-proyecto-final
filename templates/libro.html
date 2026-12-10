@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar libro' if identificador else 'Registrar libro' }}{% endblock %}
+{% block contenido %}
+<section class="panel estrecho">
+  <h1>{{ 'Editar libro' if identificador else 'Registrar libro' }}</h1>
+  <form id="form-libro" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="titulo">Título</label>
+    <input id="titulo" name="titulo" value="{{ titulo }}" aria-describedby="ayuda-titulo">
+    <small id="ayuda-titulo">Entre 1 y {{ max_texto }} caracteres.</small>
+    <label for="autor">Autor</label>
+    <input id="autor" name="autor" value="{{ autor }}" aria-describedby="ayuda-autor">
+    <small id="ayuda-autor">Entre 1 y {{ max_texto }} caracteres.</small>
+    <label for="ejemplares">Ejemplares</label>
+    <input id="ejemplares" name="ejemplares" value="{{ ejemplares }}" inputmode="numeric" aria-describedby="ayuda-ejemplares">
+    <small id="ayuda-ejemplares">Entre 1 y {{ max_ejemplares }}.</small>
+    {% if error %}<p id="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="acciones">
+      <button type="submit">Guardar</button>
+      <a class="boton secundario" href="{{ url_for('inicio') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

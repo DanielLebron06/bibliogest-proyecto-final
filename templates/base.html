@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}BiblioGest{% endblock %} · BiblioGest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='bibliogest.css') }}">
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor cabecera">
+      <a class="marca" href="{{ url_for('inicio') }}">BiblioGest</a>
+      {% if session.usuario %}
+      <nav aria-label="Secciones" id="menu">
+        <a href="{{ url_for('inicio') }}" {% if request.endpoint == 'inicio' %}aria-current="page"{% endif %}>Catálogo</a>
+        <a href="{{ url_for('socios') }}" {% if request.endpoint == 'socios' %}aria-current="page"{% endif %}>Socios</a>
+        <a href="{{ url_for('prestamos') }}" {% if request.endpoint == 'prestamos' %}aria-current="page"{% endif %}>Préstamos</a>
+      </nav>
+      <form method="post" action="{{ url_for('salir') }}" id="salir">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="secundario" type="submit">Cerrar sesión</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="contenedor">
+    {% for mensaje in get_flashed_messages() %}
+    <p class="aviso" role="status" id="aviso">{{ mensaje }}</p>
+    {% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="contenedor pie">BiblioGest · Release 1.0</footer>
+</body>
+</html>

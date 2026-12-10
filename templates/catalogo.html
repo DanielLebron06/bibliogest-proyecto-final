@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Catálogo de libros</h1>
+  <a class="boton" id="nuevo" href="{{ url_for('nuevo') }}">Registrar libro</a>
+</div>
+<section class="panel">
+  <form class="busqueda" id="busqueda" method="get">
+    <div>
+      <label for="q">Buscar por título o autor</label>
+      <input id="q" name="q" value="{{ busqueda or '' }}" aria-describedby="ayuda-q{% if error %} error{% endif %}">
+      <small id="ayuda-q">Entre 1 y {{ max_texto }} caracteres.</small>
+    </div>
+    <div class="acciones">
+      <button type="submit">Buscar</button>
+      {% if busqueda is not none %}<a class="boton secundario" href="{{ url_for('inicio') }}">Ver todos</a>{% endif %}
+    </div>
+  </form>
+  {% if error %}
+  <p id="error" role="alert">{{ error }}</p>
+  {% elif libros %}
+  <div class="tabla" role="region" aria-label="Resultados del catálogo" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Autor</th><th scope="col">Ejemplares</th><th scope="col">Disponibles</th><th scope="col">Acciones</th></tr></thead>
+      <tbody id="libros">
+      {% for id, titulo, autor, ejemplares, disponibles in libros %}
+        <tr id="libro-{{ id }}">
+          <td>{{ id }}</td><td>{{ titulo }}</td><td>{{ autor }}</td><td>{{ ejemplares }}</td>
+          <td class="{{ 'agotado' if disponibles == 0 }}">{{ disponibles }}</td>
+          <td class="acciones">
+            {% if disponibles %}<a class="boton secundario" href="{{ url_for('nuevo_prestamo', libro=id) }}">Prestar</a>{% endif %}
+            <a class="boton secundario" href="{{ url_for('editar', identificador=id) }}">Editar</a>
+            <a class="boton secundario peligro-texto" href="{{ url_for('eliminar', identificador=id) }}">Eliminar</a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p id="vacio" class="vacio">{{ 'No se encontraron coincidencias.' if busqueda is not none else 'El catálogo está vacío.' }}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar libro{% endblock %}
+{% block contenido %}
+<section class="panel estrecho">
+  <h1>Eliminar libro</h1>
+  <p>¿Confirmas que deseas eliminar <strong>{{ libro[1] }}</strong>, de {{ libro[2] }}?</p>
+  {% if error %}<p id="error" role="alert">{{ error }}</p>{% endif %}
+  <form class="acciones" id="confirmar" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="peligro" type="submit">Confirmar eliminación</button>
+    <a class="boton secundario" href="{{ url_for('inicio') }}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

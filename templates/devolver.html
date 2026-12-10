@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar devolución{% endblock %}
+{% block contenido %}
+<section class="panel estrecho">
+  <h1>Registrar devolución</h1>
+  <p>Libro: <strong>{{ prestamo[1] }}</strong><br>Socio: {{ prestamo[2] }}<br>Fecha límite: {{ prestamo[4] }}</p>
+  {% if error %}<p id="error" role="alert">{{ error }}</p>{% endif %}
+  <form class="acciones" id="confirmar" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit">Confirmar devolución</button>
+    <a class="boton secundario" href="{{ url_for('prestamos') }}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

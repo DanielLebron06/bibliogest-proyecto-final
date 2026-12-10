@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar préstamo{% endblock %}
+{% block contenido %}
+<section class="panel estrecho">
+  <h1>Registrar préstamo</h1>
+  <form id="form-prestamo" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="libro">Libro</label>
+    <select id="libro" name="libro">
+      <option value="">Selecciona un libro</option>
+      {% for id, titulo, autor, ejemplares, disponibles in libros %}
+      <option value="{{ id }}" {% if elegido.libro == id|string %}selected{% endif %}>{{ titulo }} — {{ disponibles }} disponible(s)</option>
+      {% endfor %}
+    </select>
+    <label for="socio">Socio</label>
+    <select id="socio" name="socio">
+      <option value="">Selecciona un socio</option>
+      {% for id, nombre, correo, activos in socios %}
+      <option value="{{ id }}" {% if elegido.socio == id|string %}selected{% endif %}>{{ nombre }} ({{ activos }} activo(s))</option>
+      {% endfor %}
+    </select>
+    <small>El préstamo dura 14 días. Cada socio puede tener hasta 3 préstamos activos.</small>
+    {% if error %}<p id="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="acciones">
+      <button type="submit">Prestar</button>
+      <a class="boton secundario" href="{{ url_for('prestamos') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

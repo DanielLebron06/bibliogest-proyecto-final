@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar socio{% endblock %}
+{% block contenido %}
+<section class="panel estrecho">
+  <h1>Registrar socio</h1>
+  <form id="form-socio" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" name="nombre" value="{{ nombre }}" autocomplete="off">
+    <small>Entre 1 y {{ max_texto }} caracteres.</small>
+    <label for="correo">Correo electrónico</label>
+    <input id="correo" name="correo" value="{{ correo }}" autocomplete="off">
+    <small>Debe ser único para cada socio.</small>
+    {% if error %}<p id="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="acciones">
+      <button type="submit">Guardar</button>
+      <a class="boton secundario" href="{{ url_for('socios') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

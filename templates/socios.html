@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Socios{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Socios</h1>
+  <a class="boton" id="nuevo-socio" href="{{ url_for('nuevo_socio') }}">Registrar socio</a>
+</div>
+<section class="panel">
+  {% if socios %}
+  <div class="tabla" role="region" aria-label="Socios registrados" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Préstamos activos</th></tr></thead>
+      <tbody id="socios">
+      {% for id, nombre, correo, activos in socios %}
+        <tr id="socio-{{ id }}"><td>{{ id }}</td><td>{{ nombre }}</td><td>{{ correo }}</td><td>{{ activos }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p id="vacio" class="vacio">No hay socios registrados.</p>
+  {% endif %}
+</section>
+{% endblock %}

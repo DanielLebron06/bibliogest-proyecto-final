@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Préstamos{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Préstamos {{ estado }}</h1>
+  <a class="boton" id="nuevo-prestamo" href="{{ url_for('nuevo_prestamo') }}">Registrar préstamo</a>
+</div>
+<section class="panel">
+  <nav class="acciones filtros" aria-label="Filtrar préstamos" id="filtros">
+    <a class="boton {{ '' if estado == 'activos' else 'secundario' }}" href="{{ url_for('prestamos') }}">Activos</a>
+    <a class="boton {{ '' if estado == 'vencidos' else 'secundario' }}" href="{{ url_for('prestamos', estado='vencidos') }}">Vencidos</a>
+  </nav>
+  {% if prestamos %}
+  <div class="tabla" role="region" aria-label="Préstamos" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Libro</th><th scope="col">Socio</th><th scope="col">Prestado</th><th scope="col">Fecha límite</th><th scope="col">Acciones</th></tr></thead>
+      <tbody id="prestamos">
+      {% for id, libro, socio, prestado, limite, _ in prestamos %}
+        <tr id="prestamo-{{ id }}" class="{{ 'vencido' if limite < hoy }}">
+          <td>{{ id }}</td><td>{{ libro }}</td><td>{{ socio }}</td><td>{{ prestado }}</td>
+          <td>{{ limite }}{% if limite < hoy %} <span class="etiqueta">Vencido</span>{% endif %}</td>
+          <td class="acciones"><a class="boton secundario" href="{{ url_for('devolver', identificador=id) }}">Devolver</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p id="vacio" class="vacio">{{ 'No hay préstamos vencidos.' if estado == 'vencidos' else 'No hay préstamos activos.' }}</p>
+  {% endif %}
+</section>
+{% endblock %}
